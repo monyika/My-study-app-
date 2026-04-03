@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "StudyPlan": {
+      "title": "Study Plan",
+      "description": "A study plan generated from a textbook.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "totalDays": { "type": "integer" },
+        "currentDay": { "type": "integer" },
+        "lessons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "day": { "type": "integer" },
+              "topic": { "type": "string" },
+              "content": { "type": "string" },
+              "quiz": { "type": "array" },
+              "flashcards": { "type": "array" },
+              "completed": { "type": "boolean" },
+              "score": { "type": "integer" }
+            }
+          }
+        },
+        "createdAt": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "completed"] }
+      },
+      "required": ["userId", "title", "totalDays", "currentDay", "lessons", "createdAt", "status"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User statistics and profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "streak": { "type": "integer" },
+        "lastCompletionDate": { "type": "integer" },
+        "bestStreak": { "type": "integer" },
+        "totalPoints": { "type": "integer" }
+      },
+      "required": ["uid", "email", "displayName", "streak", "bestStreak", "totalPoints"]
+    },
+    "DailyTask": {
+      "title": "Daily Task",
+      "description": "A task for a specific day.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "date": { "type": "string", "description": "YYYY-MM-DD" },
+        "type": { "type": "string", "enum": ["study", "custom"] },
+        "planId": { "type": "string" },
+        "lessonDay": { "type": "integer" }
+      },
+      "required": ["userId", "title", "completed", "date", "type"]
+    }
+  },
+  "firestore": {
+    "/studyPlans/{planId}": {
+      "schema": "StudyPlan",
+      "description": "User study plans."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles and stats."
+    },
+    "/dailyTasks/{taskId}": {
+      "schema": "DailyTask",
+      "description": "Daily tasks for users."
+    }
+  }
+}
